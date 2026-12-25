@@ -46,7 +46,7 @@ export const experiencesData = [
     company: "Marquistech",
     location: "Vilnius, Lithuania",
     description:
-      "I capture and analyze device and network logs using tools like QXDM, QCAT, and ADB to identify modem, RF, and protocol-level issues in new, unreleased 4G modems for major OEMs. My work involves reproducing and validating network-related problems, such as attach failures and handover issues, while performing root-cause analysis through detailed KPI tracking like RSRP and SINR. I document these findings with comprehensive logs and impact assessments, sharing structured reports with chipset and carrier teams to drive debugging and successful software acceptance testing.",
+      "I capture and analyze device and network logs using QXDM, QCAT, and ADB to uncover modem, RF, and protocol-level issues in unreleased 4G modems for major OEMs. My work involves reproducing attach failures and handover issues, running root-cause analysis with KPIs like RSRP and SINR, and using lightweight test scripts and API-level checks to speed up validation. I document findings with detailed logs and impact assessments, sharing structured reports with chipset and carrier teams to drive debugging and software acceptance testing.",
     icon: React.createElement(MdEngineering),
     date: "December 9, 2025 - September 7, 2026",
   },
@@ -55,7 +55,7 @@ export const experiencesData = [
     company: "Unity",
     location: "Vilnius, Lithuania",
     description:
-      "As a Junior Test Engineer at Unity, I specialized in identifying and documenting Unity engine's bugs, providing critical workarounds for regressed versions to ensure seamless performance. I executed user submitted manual test cases across complex environments like IL2CPP and DOMS, etc focusing on rigorous regression testing to maintain product stability.",
+      "As a Junior Test Engineer at Unity, I specialized in identifying and documenting engine bugs, validating Unity API behavior, and providing workarounds for regressed versions to ensure seamless performance. I executed manual and scripted regression checks for user-submitted test cases across complex environments like IL2CPP and DOMS to maintain product stability.",
     icon: React.createElement(FaUnity),
     date: "November 11, 2024 - April 5, 2025",
   },
@@ -64,7 +64,7 @@ export const experiencesData = [
     company: "UAB First Riddle",
     location: "Vilnius, Lithuania",
     description:
-      "During my software development internship, I designed and developed an e-commerce test platform focused on improving user experience and engagement. I managed the product catalog and optimized SEO and social media strategies to significantly boost website traffic. Additionally, I engineered a robust user query database to streamline data retrieval and customer support while fostering cross-departmental collaboration to improve overall project completion rates.",
+      "During my software development internship, I built an e-commerce test platform to improve user experience and engagement, verifying core user flows and backend API endpoints. I managed the product catalog and optimized SEO and social media strategies to boost website traffic. Additionally, I engineered a user query database with basic integration and data checks to streamline retrieval and support while collaborating across teams to improve delivery.",
     icon: React.createElement(MdOutlineWork),
     date: "December 9, 2023 - April 8, 2024",
   },
@@ -73,7 +73,7 @@ export const experiencesData = [
     company: "Infowiz",
     location: "Chandigarh, India",
     description:
-      "As my first professional internship, this experience provided a foundational understanding of industry standards and collaborative workflows. I worked closely with a team to develop entry-level projects, gaining practical insights into the software development lifecycle while simultaneously earning my CCNA certification to strengthen my networking expertise.",
+      "As my first professional internship, this experience built a solid foundation in industry standards, testing fundamentals, and collaborative workflows. I worked closely with a team to build and debug entry-level applications and API integrations across the software development lifecycle, while earning my CCNA certification to strengthen my networking expertise.",
     icon: React.createElement(MdOutlineWork),
     date: "May, 2023 - July, 2023",
   },
