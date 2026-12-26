@@ -28,6 +28,23 @@ const ThemeContext = createContext<ThemeContextType | null>(null);
 const WEBGPU_MIDPOINT_DELAY_MS = 320;
 const TRANSITION_TOTAL_MS = 1040;
 
+const readStoredTheme = (): Theme | null => {
+  try {
+    const value = window.localStorage.getItem("theme");
+    return value === "light" || value === "dark" ? value : null;
+  } catch {
+    return null;
+  }
+};
+
+const persistTheme = (nextTheme: Theme): void => {
+  try {
+    window.localStorage.setItem("theme", nextTheme);
+  } catch {
+    // Storage may be blocked or full; still apply the theme to the DOM and state.
+  }
+};
+
 export default function ThemeContextProvider({
   children,
 }: ThemeContextProviderProps) {
@@ -78,7 +95,7 @@ export default function ThemeContextProvider({
   };
 
   const applyDomTheme = (nextTheme: Theme) => {
-    window.localStorage.setItem("theme", nextTheme);
+    persistTheme(nextTheme);
     syncDocumentTheme(nextTheme);
     startTransition(() => {
       setTheme(nextTheme);
@@ -89,7 +106,7 @@ export default function ThemeContextProvider({
     const nextTheme: Theme = targetTheme === "light" ? "dark" : "light";
     clearTimers();
     setTargetTheme(nextTheme);
-    window.localStorage.setItem("theme", nextTheme);
+    persistTheme(nextTheme);
     spaceAudio.playThemeTransition(nextTheme);
 
     const reducedMotion =
@@ -137,7 +154,7 @@ export default function ThemeContextProvider({
   };
 
   useEffect(() => {
-    const localTheme = window.localStorage.getItem("theme") as Theme | null;
+    const localTheme = readStoredTheme();
     const resolvedTheme: Theme = localTheme === "light" ? "light" : "dark";
 
     setTheme(resolvedTheme);

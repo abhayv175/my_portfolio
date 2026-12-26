@@ -270,6 +270,20 @@ function DesktopHorizontalProjects({
                   ref={(el) => {
                     cardRefs.current[idx] = el;
                   }}
+                  onFocus={() => {
+                    const metric = cardMetricsRef.current[idx];
+                    if (!metric || maxTranslate <= 0) return;
+                    const currentOffset =
+                      Math.min(1, Math.max(0, scrollYProgress.get())) *
+                      maxTranslate;
+                    const vw = viewportWidthRef.current;
+                    if (
+                      metric.left < currentOffset ||
+                      metric.left + metric.width > currentOffset + vw
+                    ) {
+                      scrollToCard(idx);
+                    }
+                  }}
                   className={`${item.desktopWidthClass} shrink-0`}
                 >
                   {item.render(highlightedCards.includes(item.title))}

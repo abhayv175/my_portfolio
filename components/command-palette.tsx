@@ -432,7 +432,7 @@ export default function CommandPalette() {
               </div>
 
               {/* Command List Results */}
-              <div className="flex-1 overflow-y-auto p-2 space-y-1">
+              <div data-lenis-prevent className="flex-1 overflow-y-auto p-2 space-y-1">
                 {filteredCommands.length === 0 ? (
                   <div className="py-12 text-center text-sm text-zinc-500 dark:text-zinc-400">
                     No matching commands found.

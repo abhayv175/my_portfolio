@@ -143,12 +143,19 @@ export function createRenderer({
     }, delayMs);
   };
 
-  const ensureSlotBaked = (slot: BakeSlot | undefined) => {
+  const ensureSlotBaked = (
+    slot: BakeSlot | undefined,
+    existingFrame?: Frame
+  ) => {
     if (!slot || slot.baked || !effects || !api || !gpu) return;
     setBakeSlotUniforms(effects, slot, settings);
-    api.frame(gpu, (frame) => {
-      bakeSlotPass(frame, effects!, slot);
-    });
+    if (existingFrame) {
+      bakeSlotPass(existingFrame, effects, slot);
+    } else {
+      api.frame(gpu, (frame) => {
+        bakeSlotPass(frame, effects!, slot);
+      });
+    }
     slot.baked = true;
   };
 
@@ -444,9 +451,9 @@ export function createRenderer({
     if (!morph) return;
 
     // Ensure required slots are baked before shading
-    if (!morph.slotA.baked) ensureSlotBaked(morph.slotA);
+    if (!morph.slotA.baked) ensureSlotBaked(morph.slotA, frame);
     if (transitioning && !morph.singleSource && !morph.slotB.baked) {
-      ensureSlotBaked(morph.slotB);
+      ensureSlotBaked(morph.slotB, frame);
     }
 
     if (lastBoundSlotA !== morph.slotA) {

@@ -701,6 +701,7 @@ export default function Experience() {
                   <div
                     ref={scrollBodyRef}
                     data-experience-scroll
+                    data-lenis-prevent
                     className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 sm:px-8 py-5 sm:py-7 [scrollbar-width:thin] [scrollbar-color:rgba(113,113,122,0.45)_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-zinc-400/40 dark:[&::-webkit-scrollbar-thumb]:bg-zinc-600/50"
                   >
                     <AnimatePresence mode="wait" initial={false}>

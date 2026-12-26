@@ -71,6 +71,8 @@ export default function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
   const [copied, setCopied] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
+  const [senderEmail, setSenderEmail] = useState("");
+  const [message, setMessage] = useState("");
   const [isMobile, setIsMobile] = useState(false);
   const isMobileInCenter = useInView(cardRef, {
     margin: "0px 0px 0px 0px",
@@ -145,6 +147,8 @@ export default function Contact() {
 
     toast.success("Email sent successfully!");
     setErrors({});
+    setSenderEmail("");
+    setMessage("");
     formRef.current?.reset();
   };
 
@@ -230,7 +234,9 @@ export default function Contact() {
                   aria-label="Your email address"
                   maxLength={500}
                   placeholder="Your email"
-                  onChange={() => {
+                  value={senderEmail}
+                  onChange={(e) => {
+                    setSenderEmail(e.target.value);
                     if (errors.email) {
                       setErrors((prev) => ({ ...prev, email: undefined }));
                     }
@@ -266,7 +272,9 @@ export default function Contact() {
                   aria-label="Your message"
                   maxLength={5000}
                   placeholder="Your message"
-                  onChange={() => {
+                  value={message}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
                     if (errors.message) {
                       setErrors((prev) => ({ ...prev, message: undefined }));
                     }
